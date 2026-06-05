@@ -1,0 +1,68 @@
+# Headroom 設定ファイルの例
+# このファイルを config.toml にコピーして、必要に応じてカスタマイズしてください
+
+# 圧縮有効/無効
+enabled = true
+
+# 圧縮設定
+[compression]
+# トークン数がこの値を超えたら圧縮
+smart_crusher_threshold = 500
+
+# 圧縮後に保持する最大アイテム数
+smart_crusher_max_items = 20
+
+# KV キャッシュ最適化
+cache_alignment = true
+
+# ローリングウィンドウでコンテキスト適合
+rolling_window = true
+
+# 使用する圧縮アルゴリズム
+algorithms = ["smart_crusher", "code_compressor", "kompress_base"]
+
+# ストレージと取得（CCR - 可逆圧縮）
+[storage]
+# 元データを保存（必要時に LLM が取得可能）
+store_originals = true
+
+# ストレージ保存先
+local_storage = ".headroom/storage"
+
+# ログ設定
+[logging]
+# ログレベル: debug, info, warning, error
+level = "info"
+
+# ログファイル保存先
+file = ".headroom/headroom.log"
+
+# パフォーマンス監視
+[performance]
+# トークン削減量を追跡
+track_savings = true
+
+# 圧縮実行時間を追跡
+track_timing = true
+
+# 統計情報を表示
+show_stats = true
+
+# メモリ管理
+[memory]
+# ML モデルの最大メモリ（MB）
+max_model_memory = 2048
+
+# クロスセッション間でのメモリ共有
+cross_session_memory = false
+
+# 高度な設定
+[advanced]
+# ストリーミング用バッファサイズ
+buffer_size = 8192
+
+# リクエストタイムアウト（秒）
+request_timeout = 30
+
+# 失敗時の再試行回数
+max_retries = 3
